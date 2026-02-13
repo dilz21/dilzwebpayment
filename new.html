@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Payment Toko</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f5f5f5;
+        }
+        .page {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .page.active {
+            display: block;
+        }
+        h2 {
+            margin-bottom: 25px;
+            color: #333;
+            text-align: center;
+        }
+        .produk-item, .payment-item {
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+        /* Style khusus untuk ikon agar konsisten dengan gambar referensi */
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px; /* Sudut membulat seperti ikon aplikasi hp */
+            object-fit: cover;
+            display: block;
+        }
+        /* Style untuk QRIS bisa diperbesar */
+        .qris-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 20px;
+        }
+        .qris-container.active {
+            display: flex;
+        }
+        .qris-large-img {
+            max-width: 90%;
+            max-height: 80%;
+            border: 5px solid white;
+            border-radius: 10px;
+        }
+        .close-qris {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: red;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .thank-you {
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+        }
+        .note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        .app-guide {
+            font-size: 11px;
+            color: #007bff;
+            margin-top: 3px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <!-- Halaman 1: Daftar Produk -->
+    <div id="page1" class="page active">
+        <h2>DAFTAR MENU YANG TERSEDIA📦!</h2>
+        <div class="produk-item">
+            <span>𝐀𝐏𝐊 𝐁𝐮𝐠 𝐁𝐋𝐀𝐂𝐊 𝐂𝐑𝐀𝐒𝐇𝐄𝐑 - Rp 10K PER BULAN</span>
+            <button class="btn" onclick="goToPage2()">Beli Sekarang💸</button>
+        </div>
+        <div class="produk-item">
+            <span>𝐑𝐞𝐬𝐞𝐥𝐥𝐞𝐫 𝐁𝐋𝐀𝐂𝐊𝐂𝐑𝐀𝐒𝐇𝐄𝐑  (permanen) - Rp 30.000</span>
+            <button class="btn" onclick="goToPage2()">Beli Sekarang💸</button>
+        </div>
+        <div class="produk-item">
+            <span>𝐏𝐓 𝐁𝐋𝐀𝐂𝐊𝐂𝐑𝐀𝐒𝐇𝐄𝐑  - Rp 70k (permanen)</span>
+            <button class="btn" onclick="goToPage2()">Beli Sekarang💸</button>
+        </div>
+        <div class="produk-item">
+            <span>𝐎𝐖𝐍  𝐁𝐋𝐀𝐂𝐊𝐂𝐑𝐀𝐒𝐇𝐄𝐑 (permanen) - Rp 90k</span>
+            <button class="btn" onclick="goToPage2()">Beli Sekarang💸</button>
+        </div>
+    </div>
+
+    <!-- Halaman 2: Metode Pembayaran -->
+    <div id="page2" class="page">
+        <h2>Pilih Metode Pembayaran</h2>
+        <!-- DANA - LOGO SESUAI GAMBAR REFERENSI -->
+        <div class="payment-item">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="https://files.catbox.moe/fopxns.jpg" alt="DANA" class="payment-icon">
+                <span>DANA</span>
+            </div>
+            <div style="text-align: right;">
+                <a href="https://link.dana.id/qr/081234567890" class="btn" target="_blank" rel="noopener noreferrer">Bayar Sekarang</a>
+                <div class="app-guide">→ Akan muncul opsi buka aplikasi</div>
+            </div>
+        </div>
+
+        <!-- GoPay - LOGO SESUAI GAMBAR REFERENSI -->
+        <div class="payment-item">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="https://files.catbox.moe/9hqkan.jpg" alt="GoPay" class="payment-icon">
+                <div>
+                    <span style="font-weight:bold;">GoPay</span><br>
+                    <span style="font-size:13px; color:#666;">Nomor: 082128489283</span>
+                </div>
+            </div>
+            <button class="btn" style="background-color: #007bff;" onclick="copyNumber('082128489283', 'GoPay')">Salin Nomor</button>
+        </div>
+
+        <!-- OVO - LOGO SESUAI GAMBAR REFERENSI -->
+        <div class="payment-item">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="https://files.catbox.moe/kcc4pu.jpg" alt="OVO" class="payment-icon">
+                <div>
+                    <span style="font-weight:bold;">OVO</span><br>
+                    <span style="font-size:13px; color:#666;">Nomor:082128489283</span>
+                </div>
+            </div>
+            <button class="btn" style="background-color: #007bff;" onclick="copyNumber('082128489283', 'OVO')">Salin Nomor</button>
+        </div>
+
+        <!-- QRIS - TIDAK DIUBAH -->
+        <div class="payment-item">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width:50px; height:50px; background-color:#000; border-radius:12px; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">QRIS</div>
+                <span>QRIS</span>
+            </div>
+            <button class="btn" onclick="openQris()">Lihat & Perbesar QRIS</button>
+        </div>
+
+        <!-- Kontainer QRIS yang bisa diperbesar -->
+        <div id="qrisModal" class="qris-container">
+            <button class="close-qris" onclick="closeQris()">X</button>
+            <!-- Ganti dengan link gambar QRIS valid Anda -->
+            <img src="https://files.catbox.moe/u42sc5.png" alt="QRIS Pembayaran" class="qris-large-img">
+        </div>
+
+        <div class="note" style="background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;">
+            ✅ Jika anda meiliki masalah pada project web kami harap hubungi telegram admin ya (@dilzazaa)<br>
+            ✅ Transaksi aman dan terpercaya <br>
+            ✅ Proses cepat dan tidak lama🫷
+        </div>
+        <div style="margin-top: 20px; text-align: center;">
+            <button class="btn" onclick="goToPage3()" style="background-color: #007bff;">Selesaikan Pembayaran</button>
+        </div>
+    </div>
+
+    <!-- Halaman 3: Pesan Terima Kasih -->
+    <div id="page3" class="page">
+        <h2>Selesai!</h2>
+        <div class="thank-you">
+            <p>THANKS ALREADY VISITED THE MARKETPLACE DilzofficiL👑</p>
+            <p>Produk akan segera diproses setelah pembayaran dikonfirmasi</p>
+            <button class="btn" onclick="goToPage1()" style="margin-top: 25px;">Kembali ke Menu Produk</button>
+        </div>
+    </div>
+
+    <script>
+        function goToPage2() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+        }
+        function goToPage3() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+        }
+        function goToPage1() {
+            document.getElementById('page3').classList.remove('active');
+            document.getElementById('page1').classList.add('active');
+        }
+
+        function copyNumber(number, appName) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(number).then(() => {
+                    alert(`✅ Nomor ${appName} berhasil disalin:\n${number}`);
+                }).catch(() => {
+                    prompt(`Salin nomor ${appName} secara manual:`, number);
+                });
+            } else {
+                prompt(`Salin nomor ${appName} secara manual:`, number);
+            }
+        }
+
+        // Fungsi untuk membuka dan menutup QRIS yang bisa diperbesar
+        function openQris() {
+            document.getElementById('qrisModal').classList.add('active');
+        }
+        function closeQris() {
+            document.getElementById('qrisModal').classList.remove('active');
+        }
+
+        // Tutup QRIS jika klik di luar gambar
+        document.getElementById('qrisModal').addEventListener('click', function(e) {
+            if (e.target === this) closeQris();
+        });
+    </script>
+</body>
+</html>
